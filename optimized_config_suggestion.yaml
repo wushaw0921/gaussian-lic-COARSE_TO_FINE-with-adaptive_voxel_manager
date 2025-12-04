@@ -1,0 +1,28 @@
+# AdaptiveVoxelManager 优化配置建议
+# 基于当前性能分析生成
+
+adaptive_voxel:
+  enable_adaptive_voxel: true
+  
+  # 体素尺寸参数 - 更精细的分辨率
+  base_voxel_size: 0.05      # 从 0.1 减小到 0.05
+  min_voxel_size: 0.005      # 从 0.01 减小到 0.005
+  max_voxel_size: 0.2        # 从 0.5 减小到 0.2
+  
+  # 复杂度计算参数 - 更敏感的检测
+  complexity_threshold: 0.3   # 从 0.5 降低到 0.3
+  gradient_weight: 0.4        # 增加梯度权重
+  curvature_weight: 0.3       # 增加曲率权重
+  density_weight: 0.3         # 增加密度权重
+  
+  # 更新频率 - 更频繁的更新
+  update_interval: 5          # 从 10 减少到 5
+
+coarse_to_fine:
+  # 密化参数 - 更积极的密化策略
+  densify_grad_threshold: 0.0001   # 从 0.0002 降低到 0.0001
+  densify_size_threshold: 15.0     # 从 20.0 降低到 15.0
+  voxel_update_interval: 5         # 更频繁的体素更新
+
+# 对比测试配置
+# enable_adaptive_voxel: false  # 取消注释以禁用体素管理器进行对比测试
